@@ -1,0 +1,55 @@
+Global Parameters
+ISTART =  1            (Read existing wavefunction, if there)
+ISPIN  =  1            (Non-Spin polarised DFT)
+ICHARG =  1         (Non-self-consistent: GGA/LDA band structures)
+LREAL  = .FALSE.       (Projection operators: automatic)
+ENCUT  =  550        (Cut-off energy for plane wave basis set, in eV)
+PREC   =  Accurate   (Precision level: Normal or Accurate, set Accurate when perform structure lattice relaxation calculation)
+LWAVE  = .T.        (Write WAVECAR or not)
+LCHARG = .T.        (Write CHGCAR or not)
+ADDGRID= .T.        (Increase grid, helps GGA convergence)
+LORBIT = 11 
+# LVTOT  = .TRUE.      (Write total electrostatic potential into LOCPOT or not)
+# LVHAR  = .TRUE.      (Write ionic + Hartree electrostatic potential into LOCPOT or not)
+# NELECT =             (No. of electrons: charged cells, be careful)
+# LPLANE = .TRUE.      (Real space distribution, supercells)
+# NWRITE = 2           (Medium-level output)
+# KPAR   = 2           (Divides k-grid into separate groups)
+# NGXF    = 300        (FFT grid mesh density for nice charge/potential plots)
+# NGYF    = 300        (FFT grid mesh density for nice charge/potential plots)
+# NGZF    = 300        (FFT grid mesh density for nice charge/potential plots)
+ 
+Electronic Relaxation
+ISMEAR =  0            (Gaussian smearing, metals:1)
+SIGMA  =  0.05         (Smearing value in eV, metals:0.2)
+NELM   =  90           (Max electronic SCF steps)
+NELMIN =  6            (Min electronic SCF steps)
+EDIFF  =  1E-06        (SCF energy convergence, in eV)
+# GGA  =  PS           (PBEsol exchange-correlation)
+ 
+Ionic Relaxation
+NSW    =  0          (Max ionic steps)
+IBRION =  -1            (Algorithm: 0-MD, 1-Quasi-New, 2-CG)
+ISIF   =  2            (Stress/relaxation: 2-Ions, 3-Shape/Ions/V, 4-Shape/Ions)
+EDIFFG =  -1E-02        (Ionic convergence, eV/AA)
+NCORE=4
+ISYM =  3            (Symmetry: 0=none, 2=GGA, 3=hybrids)
+IVDW=11
+VDW_S8 = 0.109
+VDW_SR = 1.129
+
+HSE06 Calculation
+LHFCALC= .TRUE.       (Activate HF)
+AEXX   =  0.25        (25% HF exact exchange, adjusted this value to reproduce experimental band gap)
+HFSCREEN= 0.2         (Switch to screened exchange, e.g. HSE06)
+ALGO   =  All         (Electronic Minimisation Algorithm, ALGO=58)
+TIME   =  0.4         (Timestep for IALGO5X)
+PRECFOCK= Fast           (HF FFT grid)
+# NKRED    = 2        (Reduce k-grid-even only, see also NKREDX, NKREDY and NKREDZ)
+# HFLMAX   = 4        (HF cut-off: 4d, 6f)
+# LDIAG    = .TRUE.   (Diagnolise Eigenvalues)
+ 
+SYMPREC = 1E-06
+
+NBANDS = 32           
+NEDOS = 3000

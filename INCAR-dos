@@ -1,0 +1,40 @@
+Global Parameters
+ISTART  = 0              # 读取已有波函数（从结构优化结果读取）
+ISPIN   = 1              # 自旋极化（计算磁矩必须）
+LREAL   = Auto           # 实空间投影（大体系推荐，自动模式）
+ENCUT   = 550            # 截断能量（eV，必须与优化一致）
+ICHARG = 1
+PREC    = Accurate       # 高精度
+LWAVE   = .FALSE.         # 保存波函数（用于后续分析）
+LCHARG  = .FALSE.         # 保存电荷密度（Bader 分析必需）
+ADDGRID = .FALSE.         # 增加网格精度（提高电荷密度精度）
+ALGO = Normal
+
+Electronic Relaxation（静态计算）
+ISMEAR  = -5             # 四面体方法 + Blochl 修正（DOS 计算推荐，绝缘体/半导体）
+# ISMEAR = 0             # 如果金属，用这个；SIGMA=0.05
+SIGMA   = 0.05           # 仅当 ISMEAR=0 时使用
+NELM    = 200            # 最大电子步数（静态计算通常需要更多步数）
+NELMIN  = 2              # 最小电子步数（减少到默认值）
+EDIFF   = 1E-06          # 电子收敛标准（保持高精度）
+ICHARG = 2
+
+Ionic Relaxation（静态计算不需要）
+NSW     = 0              # 0 表示不做离子弛豫，只做静态计算
+IBRION  = -1             # -1 表示不移动离子
+ISIF    = 2              # 不改变晶胞（但通常 NSW=0 时此参数无效）
+EDIFFG  = -0.02          # 离子收敛标准（NSW=0 时无效）
+
+Additional Parameters
+SYMPREC = 1E-6           # 对称性精度
+LORBIT  = 11             # 输出 DOS 和投影 DOS（必需！）
+IVDW    = 11             # DFT-D3 范德华修正（必须与优化一致）
+NEDOS   = 3000           # DOS 能量点数（增加平滑度，默认 301）
+EMAX    = 10             # DOS 能量上限（相对费米能级，eV）
+EMIN    = -10            # DOS 能量下限（相对费米能级，eV）
+
+# 
+LDIPOL = .TRUE.
+IDIPOL = 3
+DIPOL = 0.5 0.5 0.5
+# ISYM =  2            (Symmetry: 0=none, 2=GGA, 3=hybrids)
